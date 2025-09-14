@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome | Brain Tumor Detection</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --primary-hover: #357bd9;
+            --card-light: #ffffff;
+            --card-dark: #1f2937;
+            --text-light: #334155;
+            --text-dark: #f1f5f9;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: url('https://source.unsplash.com/1600x900/?brain-mri,science');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+            z-index: 1;
+            transition: color 0.5s ease-in-out;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(240, 244, 248, 0.7); /* Light overlay */
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            z-index: -1;
+            transition: background-color 0.5s ease-in-out;
+        }
+
+        .navbar-custom {
+            background-color: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 1rem 2rem;
+            transition: background-color 0.5s ease-in-out, box-shadow 0.5s ease-in-out;
+            z-index: 1000;
+        }
+
+        .navbar-brand .logo-text {
+            font-weight: 700;
+            font-size: 1.3em;
+            color: var(--primary-color);
+        }
+
+        .welcome-container {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .welcome-card {
+            width: 100%; /* Make card responsive */
+            max-width: 700px;
+            background: var(--card-light);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 3rem 2.5rem;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 1s forwards cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transition: background 0.5s ease-in-out, box-shadow 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-title {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .welcome-subtitle {
+            font-weight: 600;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .welcome-desc {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #64748b;
+            max-width: 500px;
+            margin: 1.5rem auto 2.5rem;
+        }
+
+        .btn-custom {
+            background: var(--primary-color);
+            border: none;
+            font-size: 1.1rem;
+            padding: 0.75rem 2.5rem;
+            border-radius: 50px;
+            transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+            font-weight: 600;
+            width: 100%; /* Make button full width on small screens */
+            max-width: 300px; /* Limit button width on larger screens */
+        }
+        
+        @media (min-width: 576px) {
+            .btn-custom {
+                width: auto; /* Reset to auto-width on medium screens and up */
+            }
+        }
+
+        .btn-custom:hover {
+            background: var(--primary-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .mode-toggle-btn {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: color 0.5s ease-in-out;
+            margin-right: 1rem;
+        }
+
+        .mode-toggle-btn:hover {
+            color: var(--primary-color);
+        }
+        
+        /* Dark Mode Styles */
+        body.dark-mode {
+            color: var(--text-dark);
+        }
+
+        body.dark-mode::before {
+            background-color: rgba(15, 23, 42, 0.7); /* Dark overlay */
+        }
+
+        .navbar-custom.dark-mode {
+            background-color: rgba(30, 41, 59, 0.4);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+            border-bottom: 1px solid rgba(30, 41, 59, 0.6);
+        }
+        
+        .navbar-brand .logo-text.dark-mode {
+            color: var(--primary-color);
+        }
+
+        .welcome-card.dark-mode {
+            background: var(--card-dark);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .welcome-title.dark-mode {
+            color: var(--primary-color);
+        }
+        
+        .welcome-subtitle.dark-mode {
+            color: var(--text-dark);
+        }
+
+        .welcome-desc.dark-mode {
+            color: #94a3b8;
+        }
+
+        .mode-toggle-btn.dark-mode {
+            color: var(--text-dark);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-custom px-4" id="navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <img src="https://img.icons8.com/officel/48/brain.png" alt="Logo" style="height:36px; margin-right:10px;">
+                <span class="logo-text" id="logoText">Brain Tumor Detection</span>
+            </a>
+            <button class="mode-toggle-btn ms-auto" id="darkModeToggle">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <main class="welcome-container">
+        <div class="welcome-card" id="welcomeCard">
+            <h1 class="welcome-title" id="welcomeTitle">Welcome</h1>
+            <h2 class="welcome-subtitle" id="welcomeSubtitle">Brain Tumor Detection</h2>
+            <p class="welcome-desc" id="welcomeDesc">
+                This application uses an advanced **deep learning model** to analyze MRI scans for the presence and type of brain tumors. Our goal is to provide a preliminary analysis to assist medical professionals and patients.
+            </p>
+            <a href="/upload" class="btn btn-custom" id="getStartedBtn">Get Started</a>
+        </div>
+    </main>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const toggleBtn = document.getElementById('darkModeToggle');
+        
+        const elementsToToggle = [
+            document.body,
+            document.getElementById('navbar'),
+            document.getElementById('welcomeCard'),
+            document.getElementById('welcomeTitle'),
+            document.getElementById('welcomeSubtitle'),
+            document.getElementById('welcomeDesc'),
+            document.getElementById('logoText'),
+            document.getElementById('getStartedBtn')
+        ];
+
+        toggleBtn.onclick = function() {
+            elementsToToggle.forEach(el => {
+                if (el) {
+                    el.classList.toggle('dark-mode');
+                }
+            });
+        };
+    </script>
+</body>
+</html>

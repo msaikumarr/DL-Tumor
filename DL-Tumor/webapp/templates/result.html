@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction Result</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --primary-hover: #357bd9;
+            --bg-light-start: #f0f4f8;
+            --bg-light-end: #e2e8f0;
+            --bg-dark-start: #1e293b;
+            --bg-dark-end: #0f172a;
+            --card-light: #ffffff;
+            --card-dark: #1f2937;
+            --text-light: #334155;
+            --text-dark: #f1f5f9;
+            --tumor-color: #ef4444;
+            --no-tumor-color: #22c55e;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--bg-light-start) 0%, var(--bg-light-end) 100%);
+            transition: background 0.5s ease-in-out, color 0.5s ease-in-out;
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar-custom {
+            background-color: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 1rem 2rem;
+            transition: background-color 0.5s ease-in-out, box-shadow 0.5s ease-in-out;
+            z-index: 1000;
+        }
+        
+        .navbar-brand .logo-text {
+            font-weight: 700;
+            font-size: 1.3em;
+            color: var(--primary-color);
+        }
+
+        .main-container {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .result-card {
+            width: 100%;
+            max-width: 900px;
+            background: var(--card-light);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 1s forwards cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transition: background 0.5s ease-in-out, box-shadow 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .card-title {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .prediction-label {
+            font-weight: 600;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .prediction-label.tumor {
+            color: var(--tumor-color);
+        }
+
+        .prediction-label.no-tumor {
+            color: var(--no-tumor-color);
+        }
+        
+        .img-preview {
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .patient-details {
+            text-align: left;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .patient-details p {
+            margin-bottom: 0.2rem;
+        }
+        
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .btn-custom {
+            background: #64748b;
+            border: none;
+            font-size: 1rem;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+            font-weight: 600;
+            width: 100%; /* Make buttons full-width on mobile */
+            margin-bottom: 1rem;
+        }
+
+        .btn-custom:hover {
+            background: #475569;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-download {
+            background: var(--primary-color);
+        }
+
+        .btn-download:hover {
+            background: var(--primary-hover);
+        }
+        
+        .disclaimer {
+            font-size: 0.8em;
+            color: #64748b;
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .mode-toggle-btn {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: color 0.5s ease-in-out;
+        }
+
+        .mode-toggle-btn:hover {
+            color: var(--primary-color);
+        }
+
+        /* Responsive adjustments for medium screens and up */
+        @media (min-width: 768px) {
+            .buttons-container {
+                flex-direction: row;
+                justify-content: center;
+            }
+
+            .btn-custom {
+                width: auto; /* Buttons return to their natural width on desktop */
+                margin: 0 0.5rem;
+            }
+        }
+        
+        /* Dark Mode Styles */
+        body.dark-mode {
+            background: linear-gradient(135deg, var(--bg-dark-start) 0%, var(--bg-dark-end) 100%);
+            color: var(--text-dark);
+        }
+
+        .navbar-custom.dark-mode {
+            background-color: rgba(30, 41, 59, 0.4);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+            border-bottom: 1px solid rgba(30, 41, 59, 0.6);
+        }
+        
+        .navbar-brand .logo-text.dark-mode {
+            color: var(--primary-color);
+        }
+
+        .result-card.dark-mode {
+            background: var(--card-dark);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-title.dark-mode {
+            color: var(--primary-color);
+        }
+        
+        .disclaimer.dark-mode {
+            color: #94a3b8;
+        }
+        
+        .btn-custom.dark-mode {
+            background: #475569;
+        }
+        
+        .btn-custom.dark-mode:hover {
+            background: #64748b;
+        }
+
+        .btn-download.dark-mode {
+            background: var(--primary-color);
+        }
+
+        .btn-download.dark-mode:hover {
+            background: var(--primary-hover);
+        }
+
+        .mode-toggle-btn.dark-mode {
+            color: var(--text-dark);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-custom px-4" id="navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <img src="https://img.icons8.com/officel/48/brain.png" alt="Logo" style="height:36px; margin-right:10px;">
+                <span class="logo-text" id="logoText">Brain Tumor Detection</span>
+            </a>
+            <button class="mode-toggle-btn ms-auto" id="darkModeToggle">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        <div class="result-card" id="resultCard">
+            <h2 class="card-title" id="cardTitle">Prediction Result</h2>
+            <div class="row align-items-center">
+                <div class="col-md-6 order-md-2 mb-3 mb-md-0">
+                    <img src="/uploads/{{ filename }}" alt="Uploaded Image" class="img-fluid img-preview">
+                </div>
+                <div class="col-md-6 order-md-1">
+                    <div class="patient-details">
+                        <p><strong>Patient Name:</strong> {{ patient_name }}</p>
+                        <p><strong>Date of Birth:</strong> {{ dob }}</p>
+                        <p><strong>Patient ID:</strong> {{ patient_id }}</p>
+                    </div>
+                    <p class="prediction-label {{ 'tumor' if 'tumor' in prediction.lower() else 'no-tumor' }}" id="predictionLabel">{{ prediction }}</p>
+                    <div class="buttons-container mt-3">
+                        <a href="/" class="btn btn-custom" id="tryAgainBtn">Try Another Image</a>
+                        <a href="/download_report" class="btn btn-custom btn-download" id="downloadBtn">Download Report</a>
+                    </div>
+                </div>
+            </div>
+            <p class="disclaimer" id="disclaimer">
+                <small><strong>Disclaimer:</strong> This is a preliminary analysis provided by an AI model. It is not a substitute for professional medical diagnosis. Please consult a qualified healthcare provider for an accurate medical assessment.</small>
+            </p>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const toggleBtn = document.getElementById('darkModeToggle');
+        
+        const elementsToToggle = [
+            document.body,
+            document.getElementById('navbar'),
+            document.getElementById('resultCard'),
+            document.getElementById('cardTitle'),
+            document.getElementById('disclaimer'),
+            document.getElementById('logoText'),
+            document.getElementById('predictionLabel'),
+            document.getElementById('tryAgainBtn'),
+            document.getElementById('downloadBtn'),
+        ];
+
+        toggleBtn.onclick = function() {
+            elementsToToggle.forEach(el => {
+                if (el) {
+                    el.classList.toggle('dark-mode');
+                }
+            });
+        };
+    </script>
+</body>
+</html>

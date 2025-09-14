@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Brain Tumor Detection</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --primary-hover: #357bd9;
+            --bg-light-start: #f0f4f8;
+            --bg-light-end: #e2e8f0;
+            --bg-dark-start: #1e293b;
+            --bg-dark-end: #0f172a;
+            --card-light: #ffffff;
+            --card-dark: #1f2937;
+            --text-light: #334155;
+            --text-dark: #f1f5f9;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--bg-light-start) 0%, var(--bg-light-end) 100%);
+            transition: background 0.5s ease-in-out, color 0.5s ease-in-out;
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .navbar-custom {
+            background-color: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 1rem 2rem;
+            transition: background-color 0.5s ease-in-out, box-shadow 0.5s ease-in-out;
+            z-index: 1000;
+        }
+
+        .navbar-brand .logo-text {
+            font-weight: 700;
+            font-size: 1.3em;
+            color: var(--primary-color);
+        }
+
+        .main-container {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .upload-card {
+            max-width: 600px;
+            width: 100%;
+            background: var(--card-light);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 2.5rem 2.5rem;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 1s forwards cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transition: background 0.5s ease-in-out, box-shadow 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .card-title {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            text-align: left;
+            display: block;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(74, 144, 226, 0.25);
+        }
+
+        .btn-custom {
+            background: var(--primary-color);
+            border: none;
+            font-size: 1.1rem;
+            padding: 0.75rem 2.5rem;
+            border-radius: 50px;
+            transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+            font-weight: 600;
+        }
+
+        .btn-custom:hover {
+            background: var(--primary-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .mode-toggle-btn {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: color 0.5s ease-in-out;
+        }
+
+        .mode-toggle-btn:hover {
+            color: var(--primary-color);
+        }
+        
+        .file-info {
+            font-size: 0.9em;
+            color: #64748b;
+            margin-top: 1rem;
+        }
+
+        /* Dark Mode Styles */
+        body.dark-mode {
+            background: linear-gradient(135deg, var(--bg-dark-start) 0%, var(--bg-dark-end) 100%);
+            color: var(--text-dark);
+        }
+
+        .navbar-custom.dark-mode {
+            background-color: rgba(30, 41, 59, 0.4);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+            border-bottom: 1px solid rgba(30, 41, 59, 0.6);
+        }
+        
+        .navbar-brand .logo-text.dark-mode {
+            color: var(--primary-color);
+        }
+
+        .upload-card.dark-mode {
+            background: var(--card-dark);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-title.dark-mode {
+            color: var(--primary-color);
+        }
+        
+        .form-label.dark-mode {
+            color: var(--text-dark);
+        }
+
+        .form-control.dark-mode {
+            background-color: #374151;
+            border-color: #4b5563;
+            color: #d1d5db;
+        }
+        
+        .form-control.dark-mode::placeholder {
+            color: #9ca3af;
+        }
+
+        .file-info.dark-mode {
+            color: #94a3b8;
+        }
+
+        .mode-toggle-btn.dark-mode {
+            color: var(--text-dark);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-custom px-4" id="navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <img src="https://img.icons8.com/officel/48/brain.png" alt="Logo" style="height:36px; margin-right:10px;">
+                <span class="logo-text">Brain Tumor Detection</span>
+            </a>
+            <button class="mode-toggle-btn ms-auto" id="darkModeToggle">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        <div class="upload-card">
+            <h2 class="card-title">Patient Details & MRI Scan</h2>
+            <form method="post" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="patientName" class="form-label">Patient Name</label>
+                    <input type="text" class="form-control" id="patientName" name="patientName" placeholder="Enter patient's full name" required>
+                </div>
+                <div class="mb-3">
+                    <label for="patientDob" class="form-label">Date of Birth</label>
+                    <input type="date" class="form-control" id="patientDob" name="patientDob" required>
+                </div>
+                <div class="mb-3">
+                    <label for="patientId" class="form-label">Patient ID</label>
+                    <input type="text" class="form-control" id="patientId" name="patientId" placeholder="Enter patient's unique ID" required>
+                </div>
+                <div class="mb-4">
+                    <label for="file" class="form-label">Upload MRI Image</label>
+                    <input class="form-control" type="file" name="file" id="file" accept=".jpg, .jpeg, .png" required>
+                </div>
+                <button type="submit" class="btn btn-custom w-100">Predict</button>
+            </form>
+            <div class="file-info">
+                Accepted image formats: .PNG, .JPG, .JPEG
+            </div>
+        </div>
+    </main>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const toggleBtn = document.getElementById('darkModeToggle');
+        const body = document.body;
+        const navbar = document.getElementById('navbar');
+        const uploadCard = document.querySelector('.upload-card');
+        const cardTitle = document.querySelector('.card-title');
+        const formLabels = document.querySelectorAll('.form-label');
+        const formControls = document.querySelectorAll('.form-control');
+        const fileInfo = document.querySelector('.file-info');
+        const logoText = document.querySelector('.logo-text');
+
+        toggleBtn.onclick = function() {
+            body.classList.toggle('dark-mode');
+            navbar.classList.toggle('dark-mode');
+            uploadCard.classList.toggle('dark-mode');
+            cardTitle.classList.toggle('dark-mode');
+            fileInfo.classList.toggle('dark-mode');
+            logoText.classList.toggle('dark-mode');
+            
+            formLabels.forEach(label => label.classList.toggle('dark-mode'));
+            formControls.forEach(input => input.classList.toggle('dark-mode'));
+        };
+    </script>
+</body>
+</html>

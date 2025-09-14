@@ -1,0 +1,34 @@
+# Python cache and environment
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+venv/
+env/
+*.env
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Model files (if too large or sensitive)
+models/*.keras
+models/*.h5
+
+# Uploaded and generated files
+webapp/static/uploads/
+webapp/uploads/
+
+# Logs and temp files
+logs/
+*.log
+*.tmp
+*.temp
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# IDE/project files
+.vscode/
+.idea/
